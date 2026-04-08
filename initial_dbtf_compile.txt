@@ -1,0 +1,86 @@
+➜  upgrading-to-fusion-workshop git:(brenden_goetz_fusion_migration) ✗ dbtf compile
+dbt-fusion 2.0.0-preview.126
+   Loading profiles.yml
+  Finished [  0.82s] resolving packages from packages.yml (3 items)
+Starting execution of logging_dependent_model at 2026-04-08T15:19:10.807913
+Processing time so far: 0.0 seconds
+Completed logging_dependent_model in 0.0 seconds
+New version available 2.0.0-preview.166 (run `dbt system update`)
+
+=============================================================================== Errors and Warnings ================================================================================
+warning: dbt1065: Package 'dbt_date' requires dbt version [>=1.2.0, <2.0.0], but current version is 2.0.0-preview.126. This package may not be compatible with your dbt version.
+warning: dbt1065: Package 'dbt_utils' requires dbt version [>=1.2.0, <2.0.0], but current version is 2.0.0-preview.126. This package may not be compatible with your dbt version.
+error: dbt1013: Invalid model definition `jaffle_shop.marts.persist_docs.columns`: invalid type: boolean `true`, expected struct ProjectModelConfig at line 55 column 18
+  --> dbt_project.yml:55:18
+error: dbt1013: Invalid model definition `jaffle_shop.marts.persist_docs.relation`: invalid type: boolean `true`, expected struct ProjectModelConfig at line 54 column 19
+  --> dbt_project.yml:54:19
+error: dbt1060: Ignored unexpected key `"customer_id_column"`. YAML path: `customer_id_column`.
+  --> models/marts/customer/_marts_customer__models.yml:4:1
+error: dbt1060: Ignored unexpected key `"email_column"`. YAML path: `email_column`.
+  --> models/marts/customer/_marts_customer__models.yml:12:1
+error: dbt1060: Ignored unexpected key `"tier_column"`. YAML path: `tier_column`.
+  --> models/marts/customer/_marts_customer__models.yml:19:1
+warning: dbt0102: No tables defined for source 'unused_source' in file 'models/staging/jaffle_shop/_staging_jaffle_shop__sources.yml'.
+error: dbt1060: While parsing config: Ignored unexpected key `"materialised"`. YAML path: `materialised`.
+  --> models/marts/customer/_marts_customer__models.yml:127:5
+error: dbt1060: Ignored unexpected key `"materialised"`. YAML path: `materialised`.
+  --> models/marts/customer/customer_analysis_yaml_errors.sql:1:1
+error: dbt1060: Ignored unexpected key `"tag"`. YAML path: `tag`.
+  --> models/marts/customer/customer_analysis_yaml_errors.sql:1:1
+error: dbt1060: Ignored unexpected key `"materialised"`. YAML path: `materialised`.
+  --> models/marts/customer/customer_analytics_dashboard.sql:1:1
+error: dbt1060: While parsing config: Ignored unexpected key `"access"`. YAML path: `access`.
+  --> models/marts/customer/_marts_customer__models.yml:59:5
+error: dbt1060: While parsing config: Ignored unexpected key `"contract"`. YAML path: `contract`.
+  --> models/marts/customer/_marts_customer__models.yml:60:5
+error: dbt1060: While parsing config: Ignored unexpected key `"access"`. YAML path: `access`.
+  --> models/marts/finance/_mart_finance__models.yml:6:5
+error: dbt1060: While parsing config: Ignored unexpected key `"group"`. YAML path: `group`.
+  --> models/marts/finance/_mart_finance__models.yml:7:5
+error: dbt1060: While parsing config: Ignored unexpected key `"contract"`. YAML path: `contract`.
+  --> models/marts/finance/_mart_finance__models.yml:12:5
+error: dbt1060: Ignored unexpected key `"access_level"`. YAML path: `access_level`.
+  --> models/marts/finance/financial_reporting_with_protected.sql:1:1
+error: dbt1060: Ignored unexpected key `"restrict_access"`. YAML path: `restrict_access`.
+  --> models/marts/finance/financial_reporting_with_protected.sql:1:1
+error: dbt1060: Ignored unexpected key `"period"`. YAML path: `period`.
+  --> models/marts/orders/daily_customer_orders_insert_by_period.sql:1:1
+error: dbt1060: Ignored unexpected key `"start_date"`. YAML path: `start_date`.
+  --> models/marts/orders/daily_customer_orders_insert_by_period.sql:1:1
+error: dbt1060: Ignored unexpected key `"stop_date"`. YAML path: `stop_date`.
+  --> models/marts/orders/daily_customer_orders_insert_by_period.sql:1:1
+error: dbt1060: Ignored unexpected key `"timestamp_field"`. YAML path: `timestamp_field`.
+  --> models/marts/orders/daily_customer_orders_insert_by_period.sql:1:1
+error: dbt1060: Ignored unexpected key `"deprecation_date"`. YAML path: `deprecation_date`.
+  --> models/staging/jaffle_shop/stg_legacy_order_summary.sql:1:1
+error: dbt1060: Ignored unexpected key `"deprecation_reason"`. YAML path: `deprecation_reason`.
+  --> models/staging/jaffle_shop/stg_legacy_order_summary.sql:1:1
+error: dbt1060: Ignored unexpected key `"add_hash_key"`. YAML path: `add_hash_key`.
+  --> models/staging/jaffle_shop/stg_orders_with_custom_config.sql:1:1
+error: dbt1060: Ignored unexpected key `"add_row_number"`. YAML path: `add_row_number`.
+  --> models/staging/jaffle_shop/stg_orders_with_custom_config.sql:1:1
+error: dbt1060: Ignored unexpected key `"business_unit"`. YAML path: `business_unit`.
+  --> models/staging/jaffle_shop/stg_orders_with_custom_config.sql:1:1
+error: dbt1060: Ignored unexpected key `"enable_audit_fields"`. YAML path: `enable_audit_fields`.
+  --> models/staging/jaffle_shop/stg_orders_with_custom_config.sql:1:1
+error: dbt0102: Deprecated test arguments: ["values"] at top-level detected. Please migrate to the new format under the 'arguments' field: https://docs.getdbt.com/reference/deprecations#missingargumentspropertyingenerictestdeprecation.
+  --> models/marts/customer/_marts_customer__models.yml:25:17
+error: dbt0102: Deprecated test arguments: ["max_value", "min_value"] at top-level detected. Please migrate to the new format under the 'arguments' field: https://docs.getdbt.com/reference/deprecations#missingargumentspropertyingenerictestdeprecation.
+  --> models/marts/customer/_marts_customer__models.yml:98:26
+error: dbt0102: Deprecated test arguments: ["values"] at top-level detected. Please migrate to the new format under the 'arguments' field: https://docs.getdbt.com/reference/deprecations#missingargumentspropertyingenerictestdeprecation.
+  --> models/marts/customer/_marts_customer__models.yml:51:25
+error: dbt0102: Deprecated test arguments: ["pk_column_name", "pk_table_name"] at top-level detected. Please migrate to the new format under the 'arguments' field: https://docs.getdbt.com/reference/deprecations#missingargumentspropertyingenerictestdeprecation.
+  --> models/marts/finance/_mart_finance__models.yml:52:31
+error: dbt0102: Deprecated test arguments: ["field", "to"] at top-level detected. Please migrate to the new format under the 'arguments' field: https://docs.getdbt.com/reference/deprecations#missingargumentspropertyingenerictestdeprecation.
+  --> models/marts/orders/_marts_orders__models.yml:17:22
+error: dbt0102: Deprecated test arguments: ["field", "to"] at top-level detected. Please migrate to the new format under the 'arguments' field: https://docs.getdbt.com/reference/deprecations#missingargumentspropertyingenerictestdeprecation.
+  --> models/staging/jaffle_shop/_staging_jaffle_shop__models.yml:63:22
+error: dbt0102: Deprecated test arguments: ["expression"] at top-level detected. Please migrate to the new format under the 'arguments' field: https://docs.getdbt.com/reference/deprecations#missingargumentspropertyingenerictestdeprecation.
+  --> models/staging/jaffle_shop/_staging_jaffle_shop__models.yml:69:23
+error: dbt1060: Ignored unexpected key `"materialized"`. YAML path: `materialized`.
+  --> analyses/monthly_payment_analysis_refactor.sql:1:1
+warning: dbt1065: Model financial_reporting_protected has passed its deprecation date of 2024-08-01. This model should be disabled or removed.
+suggestion: Run 'dbt deps' to see the latest fusion compatible packages. For compatibility errors, try the autofix script: https://github.com/dbt-labs/dbt-autofix
+
+================================================================================ Execution Summary =================================================================================
+Finished 'compile' with 4 warnings and 34 errors for target 'dev' [1.7s]
