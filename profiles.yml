@@ -3,10 +3,10 @@ upgrading_to_fusion:
   outputs:
     dev:
       type: snowflake
-      account: "{{ env_var('ACCOUNT') }}"
+      account: "YSAMWMT-EA05975"
 
-      user: "{{ env_var('USER') }}"
-      password: "{{ env_var('PASSWORD') }}" # enter password you used to signup for Snowflake demo account here
+      user: "ABHISHEKMOHANT2"
+      password: "Bangalore@2026_04" # enter password you used to signup for Snowflake demo account here
       role: ACCOUNTADMIN
       
       database: snowflake_learning_db
@@ -14,10 +14,10 @@ upgrading_to_fusion:
       schema: dbt_trouze
     fusion_dev:
       type: snowflake
-      account: "{{ env_var('ACCOUNT') }}"
+      account: "YSAMWMT-EA05975"
 
-      user: "{{ env_var('USER') }}"
-      password: "{{ env_var('PASSWORD') }}" # enter password you used to signup for Snowflake demo account here
+      user: "ABHISHEKMOHANT2"
+      password: "Bangalore@2026_04" # enter password you used to signup for Snowflake demo account here
       role: ACCOUNTADMIN
       
       database: snowflake_learning_db
